@@ -15,10 +15,18 @@ class CanvasApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8B5E3C)),
+        fontFamily: 'Lora',
       ),
-      home: const Scaffold(
+      home: Scaffold(
         body: Center(
-          child: Text('Canvas 1010'),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset('assets/images/logo.png', width: 120),
+              const SizedBox(height: 16),
+              const Text('Canvas 1010'),
+            ],
+          ),
         ),
       ),
     );
