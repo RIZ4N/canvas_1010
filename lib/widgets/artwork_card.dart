@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/artwork.dart';
+import '../pages/artwork_detail_page.dart';
+import 'artwork_image.dart';
 
 /// Kartu satu karya di grid: gambar di atas, judul di bawah.
+/// Ketuk kartu untuk membuka halaman detail.
 class ArtworkCard extends StatelessWidget {
   final Artwork artwork;
 
@@ -12,37 +15,38 @@ class ArtworkCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: Image.network(
-              artwork.imageUrl!,
-              headers: const {'AIC-User-Agent': 'canvas_1010'},
-              fit: BoxFit.cover,
-              // Selama gambar diunduh, tampilkan indikator loading.
-              loadingBuilder: (context, child, progress) {
-                if (progress == null) return child;
-                return const Center(child: CircularProgressIndicator());
-              },
-              // Jika gambar gagal dimuat, tampilkan ikon gambar rusak.
-              errorBuilder: (context, error, stackTrace) {
-                return const Center(
-                  child: Icon(Icons.broken_image, size: 48, color: Colors.grey),
-                );
-              },
+      // InkWell di dalam Card agar efek riak (ripple) terlihat di atas kartu.
+      child: InkWell(
+        onTap: () {
+          // Kirim data karya ke halaman detail lewat constructor.
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ArtworkDetailPage(artwork: artwork),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8),
-            child: Text(
-              artwork.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+          );
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              // Tag Hero harus sama dengan di halaman detail.
+              child: Hero(
+                tag: 'artwork-${artwork.id}',
+                child: ArtworkImage(url: artwork.imageUrl!),
+              ),
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                artwork.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
