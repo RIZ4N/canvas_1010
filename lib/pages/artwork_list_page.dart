@@ -1,0 +1,108 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models/artwork.dart';
+import '../services/artwork_service.dart';
+import '../widgets/artwork_card.dart';
+
+/// Halaman daftar karya seni dalam bentuk grid.
+class ArtworkListPage extends StatefulWidget {
+  /// Opsional: diisi service palsu saat pengujian.
+  final ArtworkService? service;
+
+  const ArtworkListPage({super.key, this.service});
+
+  @override
+  State<ArtworkListPage> createState() => _ArtworkListPageState();
+}
+
+class _ArtworkListPageState extends State<ArtworkListPage> {
+  late final ArtworkService _service;
+  late Future<List<Artwork>> _futureArtworks;
+
+  @override
+  void initState() {
+    super.initState();
+    _service = widget.service ?? ArtworkService();
+    _futureArtworks = _service.fetchArtworks();
+  }
+
+  /// Dipanggil tombol "Coba lagi": buat Future baru agar FutureBuilder
+  /// mengulang dari keadaan loading.
+  void _loadArtworks() {
+    setState(() {
+      _futureArtworks = _service.fetchArtworks();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Row(
+          children: [
+            Image.asset('assets/images/logo.png', height: 32),
+            const SizedBox(width: 8),
+            const Text('Canvas'),
+          ],
+        ),
+      ),
+      body: FutureBuilder<List<Artwork>>(
+        future: _futureArtworks,
+        builder: (context, snapshot) {
+          // 1. Loading
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+
+          // 2. Error
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.wifi_off, size: 64, color: Colors.grey),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Gagal memuat karya. Periksa koneksi internet Anda.',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: _loadArtworks,
+                      child: const Text('Coba lagi'),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
+          // 3. Kosong
+          final artworks = snapshot.data ?? [];
+          if (artworks.isEmpty) {
+            return const Center(
+              child: Text('Belum ada karya untuk ditampilkan.'),
+            );
+          }
+
+          // 4. Data
+          return GridView.builder(
+            padding: const EdgeInsets.all(8),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
+              childAspectRatio: 0.75,
+            ),
+            itemCount: artworks.length,
+            itemBuilder: (context, index) {
+              return ArtworkCard(artwork: artworks[index]);
+            },
+          );
+        },
+      ),
+    );
+  }
+}

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'pages/artwork_list_page.dart';
+
 void main() {
   runApp(const CanvasApp());
 }
@@ -17,18 +19,8 @@ class CanvasApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF8B5E3C)),
         fontFamily: 'Lora',
       ),
-      home: Scaffold(
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset('assets/images/logo.png', width: 120),
-              const SizedBox(height: 16),
-              const Text('Canvas 1010'),
-            ],
-          ),
-        ),
-      ),
+      // Sementara langsung ke daftar karya; nanti diganti alur login.
+      home: const ArtworkListPage(),
     );
   }
 }
