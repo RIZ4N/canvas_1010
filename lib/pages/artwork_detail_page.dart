@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/artwork.dart';
+import '../providers/favorite_provider.dart';
 import '../widgets/artwork_image.dart';
 
 /// Halaman detail satu karya. Data diterima lewat constructor.
@@ -11,8 +13,21 @@ class ArtworkDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // watch: halaman dibangun ulang saat koleksi berubah.
+    final isFavorite = context.watch<FavoriteProvider>().isFavorite(artwork.id);
+
     return Scaffold(
-      appBar: AppBar(title: Text(artwork.title)),
+      appBar: AppBar(
+        title: Text(artwork.title),
+        actions: [
+          IconButton(
+            icon: Icon(isFavorite ? Icons.bookmark : Icons.bookmark_border),
+            tooltip: isFavorite ? 'Hapus dari koleksi' : 'Simpan ke koleksi',
+            // read: hanya memanggil aksi, tidak perlu mendengarkan perubahan.
+            onPressed: () => context.read<FavoriteProvider>().toggle(artwork),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

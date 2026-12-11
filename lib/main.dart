@@ -1,9 +1,16 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'pages/artwork_list_page.dart';
+import 'providers/favorite_provider.dart';
 
 void main() {
-  runApp(const CanvasApp());
+  runApp(
+    MultiProvider(
+      providers: [ChangeNotifierProvider(create: (_) => FavoriteProvider())],
+      child: const CanvasApp(),
+    ),
+  );
 }
 
 /// Widget root aplikasi Canvas 1010.

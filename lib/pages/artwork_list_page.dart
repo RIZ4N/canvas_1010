@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/artwork.dart';
+import '../providers/favorite_provider.dart';
 import '../services/artwork_service.dart';
 import '../widgets/artwork_card.dart';
 
@@ -36,6 +38,8 @@ class _ArtworkListPageState extends State<ArtworkListPage> {
 
   @override
   Widget build(BuildContext context) {
+    final favoriteCount = context.watch<FavoriteProvider>().count;
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -45,6 +49,17 @@ class _ArtworkListPageState extends State<ArtworkListPage> {
             const Text('Canvas'),
           ],
         ),
+        actions: [
+          // Badge menampilkan jumlah koleksi; label disembunyikan jika 0.
+          Padding(
+            padding: const EdgeInsets.only(right: 16),
+            child: Badge(
+              label: Text('$favoriteCount'),
+              isLabelVisible: favoriteCount > 0,
+              child: const Icon(Icons.collections_bookmark),
+            ),
+          ),
+        ],
       ),
       body: FutureBuilder<List<Artwork>>(
         future: _futureArtworks,

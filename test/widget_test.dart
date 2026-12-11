@@ -4,13 +4,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'package:canvas_1010/pages/artwork_list_page.dart';
+import 'package:canvas_1010/providers/favorite_provider.dart';
 import 'package:canvas_1010/services/artwork_service.dart';
 
 void main() {
-  testWidgets('ArtworkListPage menampilkan judul karya dari API palsu',
-      (tester) async {
+  testWidgets('ArtworkListPage menampilkan judul karya dari API palsu', (
+    tester,
+  ) async {
     // MockClient menggantikan jaringan asli: selalu membalas satu karya palsu.
     final mockClient = MockClient((request) async {
       final body = jsonEncode({
@@ -28,8 +31,11 @@ void main() {
     });
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: ArtworkListPage(service: ArtworkService(client: mockClient)),
+      ChangeNotifierProvider<FavoriteProvider>(
+        create: (_) => FavoriteProvider(),
+        child: MaterialApp(
+          home: ArtworkListPage(service: ArtworkService(client: mockClient)),
+        ),
       ),
     );
 
