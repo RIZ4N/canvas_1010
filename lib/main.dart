@@ -3,11 +3,17 @@ import 'package:provider/provider.dart';
 
 import 'pages/artwork_list_page.dart';
 import 'providers/favorite_provider.dart';
+import 'services/database_service.dart';
 
 void main() {
   runApp(
     MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => FavoriteProvider())],
+      providers: [
+        // Provider dibuat lalu langsung memuat koleksi dari database.
+        ChangeNotifierProvider(
+          create: (_) => FavoriteProvider(DatabaseService())..loadFavorites(),
+        ),
+      ],
       child: const CanvasApp(),
     ),
   );

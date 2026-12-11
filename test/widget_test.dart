@@ -9,6 +9,7 @@ import 'package:provider/provider.dart';
 import 'package:canvas_1010/pages/artwork_list_page.dart';
 import 'package:canvas_1010/providers/favorite_provider.dart';
 import 'package:canvas_1010/services/artwork_service.dart';
+import 'package:canvas_1010/services/database_service.dart';
 
 void main() {
   testWidgets('ArtworkListPage menampilkan judul karya dari API palsu', (
@@ -32,7 +33,8 @@ void main() {
 
     await tester.pumpWidget(
       ChangeNotifierProvider<FavoriteProvider>(
-        create: (_) => FavoriteProvider(),
+        // Tanpa loadFavorites(): test tidak menyentuh database asli.
+        create: (_) => FavoriteProvider(DatabaseService()),
         child: MaterialApp(
           home: ArtworkListPage(service: ArtworkService(client: mockClient)),
         ),

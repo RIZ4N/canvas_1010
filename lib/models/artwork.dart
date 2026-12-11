@@ -26,6 +26,18 @@ class Artwork {
     );
   }
 
+  /// Mengubah Artwork menjadi Map untuk disimpan di database.
+  /// Key sama dengan JSON API, jadi bisa dibaca ulang dengan Artwork.fromJson.
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'title': title,
+      'artist_display': artist,
+      'date_display': date,
+      'image_id': imageId,
+    };
+  }
+
   /// URL gambar format IIIF, atau null jika karya tidak punya gambar.
   String? get imageUrl {
     if (imageId == null) return null;
