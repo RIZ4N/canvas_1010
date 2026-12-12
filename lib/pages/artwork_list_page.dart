@@ -5,6 +5,7 @@ import '../models/artwork.dart';
 import '../providers/favorite_provider.dart';
 import '../services/artwork_service.dart';
 import '../widgets/artwork_card.dart';
+import 'collection_page.dart';
 
 /// Halaman daftar karya seni dalam bentuk grid.
 class ArtworkListPage extends StatefulWidget {
@@ -51,13 +52,22 @@ class _ArtworkListPageState extends State<ArtworkListPage> {
         ),
         actions: [
           // Badge menampilkan jumlah koleksi; label disembunyikan jika 0.
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Badge(
+          // Ketuk untuk membuka halaman Koleksi Saya.
+          IconButton(
+            tooltip: 'Koleksi Saya',
+            icon: Badge(
               label: Text('$favoriteCount'),
               isLabelVisible: favoriteCount > 0,
               child: const Icon(Icons.collections_bookmark),
             ),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const CollectionPage(),
+                ),
+              );
+            },
           ),
         ],
       ),

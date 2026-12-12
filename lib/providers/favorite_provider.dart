@@ -28,16 +28,24 @@ class FavoriteProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Hapus satu karya dari koleksi.
+  /// List di memori dihapus dan widget diberi tahu DULU, baru database.
+  /// Urutan ini penting untuk Dismissible: setelah digeser, item harus
+  /// langsung hilang dari tree, tidak boleh menunggu database selesai.
+  Future<void> remove(int id) async {
+    _items.removeWhere((item) => item.id == id);
+    notifyListeners();
+    await _db.deleteFavorite(id);
+  }
+
   /// Tambah jika belum ada, hapus jika sudah ada.
-  /// Database diubah dulu, baru list di memori, lalu beri tahu widget.
   Future<void> toggle(Artwork artwork) async {
     if (isFavorite(artwork.id)) {
-      await _db.deleteFavorite(artwork.id);
-      _items.removeWhere((item) => item.id == artwork.id);
+      await remove(artwork.id);
     } else {
       await _db.insertFavorite(artwork);
       _items.add(artwork);
+      notifyListeners();
     }
-    notifyListeners();
   }
 }
