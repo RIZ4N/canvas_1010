@@ -6,6 +6,7 @@ import '../providers/favorite_provider.dart';
 import '../services/artwork_service.dart';
 import '../widgets/artwork_card.dart';
 import 'collection_page.dart';
+import 'profile_page.dart';
 
 /// Halaman daftar karya seni dalam bentuk grid.
 class ArtworkListPage extends StatefulWidget {
@@ -66,6 +67,16 @@ class _ArtworkListPageState extends State<ArtworkListPage> {
                 MaterialPageRoute(
                   builder: (context) => const CollectionPage(),
                 ),
+              );
+            },
+          ),
+          IconButton(
+            tooltip: 'Profil',
+            icon: const Icon(Icons.person),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const ProfilePage()),
               );
             },
           ),
