@@ -38,6 +38,20 @@ class _ArtworkListPageState extends State<ArtworkListPage> {
     });
   }
 
+  /// Dipanggil pull-to-refresh: pasang Future baru, lalu tunggu sampai
+  /// selesai agar indikator refresh berhenti berputar.
+  Future<void> _refresh() async {
+    final future = _service.fetchArtworks();
+    setState(() {
+      _futureArtworks = future;
+    });
+    try {
+      await future;
+    } catch (_) {
+      // Error sudah ditampilkan oleh FutureBuilder.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final favoriteCount = context.watch<FavoriteProvider>().count;
@@ -85,8 +99,10 @@ class _ArtworkListPageState extends State<ArtworkListPage> {
       body: FutureBuilder<List<Artwork>>(
         future: _futureArtworks,
         builder: (context, snapshot) {
-          // 1. Loading
-          if (snapshot.connectionState == ConnectionState.waiting) {
+          // 1. Loading (hanya jika belum ada data; saat refresh grid lama
+          //    tetap tampil karena FutureBuilder menyimpan data sebelumnya)
+          if (snapshot.connectionState == ConnectionState.waiting &&
+              !snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
 
@@ -123,19 +139,22 @@ class _ArtworkListPageState extends State<ArtworkListPage> {
             );
           }
 
-          // 4. Data
-          return GridView.builder(
-            padding: const EdgeInsets.all(8),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              childAspectRatio: 0.75,
+          // 4. Data — tarik ke bawah untuk memuat ulang (gesture W6).
+          return RefreshIndicator(
+            onRefresh: _refresh,
+            child: GridView.builder(
+              padding: const EdgeInsets.all(8),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 8,
+                crossAxisSpacing: 8,
+                childAspectRatio: 0.75,
+              ),
+              itemCount: artworks.length,
+              itemBuilder: (context, index) {
+                return ArtworkCard(artwork: artworks[index]);
+              },
             ),
-            itemCount: artworks.length,
-            itemBuilder: (context, index) {
-              return ArtworkCard(artwork: artworks[index]);
-            },
           );
         },
       ),

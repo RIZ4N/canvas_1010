@@ -38,14 +38,39 @@ class ArtworkDetailPage extends StatelessWidget {
             child: ArtworkImage(url: artwork.imageUrl!, fit: BoxFit.contain),
           ),
           const SizedBox(height: 16),
-          Text(
-            artwork.title,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+          // Animasi implicit: value berjalan 0 → 1 sekali saat halaman dibuka.
+          // Info memudar masuk (Opacity) sambil bergeser naik dari 20 px.
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeOut,
+            builder: (context, value, child) {
+              return Opacity(
+                opacity: value,
+                child: Transform.translate(
+                  offset: Offset(0, 20 * (1 - value)),
+                  child: child,
+                ),
+              );
+            },
+            // child dibuat sekali saja, tidak ikut dibangun ulang tiap frame.
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  artwork.title,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(artwork.artist, style: const TextStyle(fontSize: 16)),
+                const SizedBox(height: 4),
+                Text(artwork.date, style: const TextStyle(color: Colors.grey)),
+              ],
+            ),
           ),
-          const SizedBox(height: 8),
-          Text(artwork.artist, style: const TextStyle(fontSize: 16)),
-          const SizedBox(height: 4),
-          Text(artwork.date, style: const TextStyle(color: Colors.grey)),
         ],
       ),
     );
