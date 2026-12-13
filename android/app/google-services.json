@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "489546096455",
+    "project_id": "canvas-83ec2",
+    "storage_bucket": "canvas-83ec2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:489546096455:android:65f3fc7ada7879c5077662",
+        "android_client_info": {
+          "package_name": "dev.appmob.rizan.canvas_1010"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBp1ZFXH846i8kqS5Ccc2myg0SpLl9ykLQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

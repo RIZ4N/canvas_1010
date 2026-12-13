@@ -1,12 +1,21 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'firebase_options.dart';
 import 'pages/artwork_list_page.dart';
 import 'providers/favorite_provider.dart';
 import 'providers/settings_provider.dart';
 import 'services/database_service.dart';
 
-void main() {
+Future<void> main() async {
+  // Siapkan binding Flutter agar plugin (Firebase) bisa dipakai sebelum runApp.
+  WidgetsFlutterBinding.ensureInitialized();
+  // Hubungkan app ke project Firebase sesuai platform (Android/iOS/web).
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(
     MultiProvider(
       providers: [
