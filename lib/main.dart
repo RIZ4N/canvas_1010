@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'firebase_options.dart';
-import 'pages/artwork_list_page.dart';
+import 'pages/auth_gate.dart';
 import 'providers/favorite_provider.dart';
 import 'providers/settings_provider.dart';
+import 'services/auth_service.dart';
 import 'services/database_service.dart';
 
 Future<void> main() async {
@@ -19,6 +20,8 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
+        // AuthService biasa (bukan ChangeNotifier): cukup Provider.
+        Provider<AuthService>(create: (_) => AuthService()),
         // Provider dibuat lalu langsung memuat koleksi dari database.
         ChangeNotifierProvider(
           create: (_) => FavoriteProvider(DatabaseService())..loadFavorites(),
@@ -59,8 +62,8 @@ class CanvasApp extends StatelessWidget {
       ),
       // Tema dipilih dari pengaturan yang tersimpan.
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
-      // Sementara langsung ke daftar karya; nanti diganti alur login.
-      home: const ArtworkListPage(),
+      // AuthGate memilih halaman login atau daftar karya sesuai status login.
+      home: const AuthGate(),
     );
   }
 }
