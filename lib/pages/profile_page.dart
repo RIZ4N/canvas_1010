@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/settings_provider.dart';
+import '../services/auth_service.dart';
 
 /// Halaman profil dan pengaturan aplikasi.
 class ProfilePage extends StatelessWidget {
@@ -11,6 +12,9 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     // watch: halaman dibangun ulang saat pengaturan berubah.
     final isDarkMode = context.watch<SettingsProvider>().isDarkMode;
+    final email = context.watch<AuthService>().currentUser?.email ?? '-';
+
+    final errorColor = Theme.of(context).colorScheme.error;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profil & Pengaturan')),
@@ -24,7 +28,8 @@ class ProfilePage extends StatelessWidget {
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
-          // Email pengguna dan tombol logout ditambahkan saat tahap Firebase.
+          const SizedBox(height: 4),
+          Text(email, textAlign: TextAlign.center),
           const SizedBox(height: 24),
           const Divider(),
           SwitchListTile(
@@ -40,6 +45,17 @@ class ProfilePage extends StatelessWidget {
             leading: Icon(Icons.info_outline),
             title: Text('Sumber data'),
             subtitle: Text('Art Institute of Chicago API'),
+          ),
+          ListTile(
+            leading: Icon(Icons.logout, color: errorColor),
+            title: Text('Keluar', style: TextStyle(color: errorColor)),
+            onTap: () {
+              // Ambil service sebelum halaman ditutup, karena context ikut hilang.
+              final authService = context.read<AuthService>();
+              Navigator.popUntil(context, (route) => route.isFirst);
+              // AuthGate mendengar authStateChanges lalu menampilkan LoginPage.
+              authService.signOut();
+            },
           ),
         ],
       ),
