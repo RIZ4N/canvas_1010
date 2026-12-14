@@ -49,3 +49,8 @@ app.*.map.json
 
 #ALL HAIL CLAUDE
 CLAUDE.md
+
+# Kunci tanda tangan APK rilis: JANGAN pernah di-commit
+*.jks
+*.keystore
+key.properties

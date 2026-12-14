@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/artwork_service.dart';
+
 /// Gambar karya dari internet, lengkap dengan tampilan loading dan error.
 /// Dipakai di kartu grid dan halaman detail.
 class ArtworkImage extends StatelessWidget {
@@ -12,7 +14,7 @@ class ArtworkImage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Image.network(
       url,
-      headers: const {'AIC-User-Agent': 'canvas_1010'},
+      headers: ArtworkService.headers,
       fit: fit,
       // Selama gambar diunduh, tampilkan indikator loading.
       loadingBuilder: (context, child, progress) {

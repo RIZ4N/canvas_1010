@@ -17,6 +17,11 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
+  // Baca mode gelap SEBELUM runApp, supaya frame pertama sudah memakai
+  // tema yang benar (tidak berkedip terang dulu).
+  final settings = SettingsProvider();
+  await settings.loadSettings();
+
   runApp(
     MultiProvider(
       providers: [
@@ -26,10 +31,8 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (_) => FavoriteProvider(DatabaseService())..loadFavorites(),
         ),
-        // Provider pengaturan langsung membaca mode gelap tersimpan.
-        ChangeNotifierProvider(
-          create: (_) => SettingsProvider()..loadSettings(),
-        ),
+        // .value: provider memakai objek settings yang sudah dimuat di atas.
+        ChangeNotifierProvider.value(value: settings),
       ],
       child: const CanvasApp(),
     ),

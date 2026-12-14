@@ -39,13 +39,16 @@ class FavoriteProvider extends ChangeNotifier {
   }
 
   /// Tambah jika belum ada, hapus jika sudah ada.
+  /// Sama seperti remove: list di memori diubah DULU, baru database.
+  /// Jadi jika tombol diketuk dua kali cepat, ketukan kedua sudah melihat
+  /// karya ini sebagai favorit dan tidak menambahkannya dua kali.
   Future<void> toggle(Artwork artwork) async {
     if (isFavorite(artwork.id)) {
       await remove(artwork.id);
     } else {
-      await _db.insertFavorite(artwork);
       _items.add(artwork);
       notifyListeners();
+      await _db.insertFavorite(artwork);
     }
   }
 }

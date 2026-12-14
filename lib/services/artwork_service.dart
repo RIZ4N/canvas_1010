@@ -10,19 +10,22 @@ class ArtworkService {
   static const String _baseUrl = 'https://api.artic.edu/api/v1';
   static const String _fields = 'id,title,artist_display,date_display,image_id';
 
+  /// Header identitas yang disarankan API. Dipakai juga oleh ArtworkImage.
+  static const Map<String, String> headers = {'AIC-User-Agent': 'canvas_1010'};
+
   final http.Client _client;
 
   /// [client] bisa diganti client palsu (mock) saat pengujian.
   ArtworkService({http.Client? client}) : _client = client ?? http.Client();
 
-  /// Mengambil 20 karya pada halaman [page], hanya yang punya gambar.
-  Future<List<Artwork>> fetchArtworks({int page = 1}) async {
+  /// Mengambil 20 karya pertama, hanya yang punya gambar.
+  Future<List<Artwork>> fetchArtworks() async {
     final url = Uri.parse(
-      '$_baseUrl/artworks?page=$page&limit=20&fields=$_fields',
+      '$_baseUrl/artworks?page=1&limit=20&fields=$_fields',
     );
 
     final response = await _client
-        .get(url, headers: {'AIC-User-Agent': 'canvas_1010'})
+        .get(url, headers: headers)
         .timeout(const Duration(seconds: 10));
 
     if (response.statusCode != 200) {
