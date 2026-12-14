@@ -6,9 +6,15 @@ import '../services/artwork_service.dart';
 /// Dipakai di kartu grid dan halaman detail.
 class ArtworkImage extends StatelessWidget {
   final String url;
+  final String label;
   final BoxFit fit;
 
-  const ArtworkImage({super.key, required this.url, this.fit = BoxFit.cover});
+  const ArtworkImage({
+    super.key,
+    required this.url,
+    required this.label,
+    this.fit = BoxFit.cover,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +22,8 @@ class ArtworkImage extends StatelessWidget {
       url,
       headers: ArtworkService.headers,
       fit: fit,
+      // Teks yang dibacakan screen reader (TalkBack) untuk gambar ini.
+      semanticLabel: label,
       // Selama gambar diunduh, tampilkan indikator loading.
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;

@@ -62,7 +62,7 @@ class CollectionPage extends StatelessWidget {
                     leading: SizedBox(
                       width: 56,
                       height: 56,
-                      child: ArtworkImage(url: artwork.imageUrl!),
+                      child: ArtworkImage(url: artwork.imageUrl!, label: artwork.title),
                     ),
                     title: Text(artwork.title),
                     subtitle: Text(

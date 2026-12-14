@@ -35,7 +35,11 @@ class ArtworkDetailPage extends StatelessWidget {
           // dari grid ke halaman ini.
           Hero(
             tag: 'artwork-${artwork.id}',
-            child: ArtworkImage(url: artwork.imageUrl!, fit: BoxFit.contain),
+            child: ArtworkImage(
+              url: artwork.imageUrl!,
+              label: artwork.title,
+              fit: BoxFit.contain,
+            ),
           ),
           const SizedBox(height: 16),
           // Animasi implicit: value berjalan 0 → 1 sekali saat halaman dibuka.

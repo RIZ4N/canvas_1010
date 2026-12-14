@@ -33,7 +33,7 @@ class ArtworkCard extends StatelessWidget {
               // Tag Hero harus sama dengan di halaman detail.
               child: Hero(
                 tag: 'artwork-${artwork.id}',
-                child: ArtworkImage(url: artwork.imageUrl!),
+                child: ArtworkImage(url: artwork.imageUrl!, label: artwork.title),
               ),
             ),
             Padding(
