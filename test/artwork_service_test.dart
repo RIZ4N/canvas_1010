@@ -25,6 +25,20 @@ void main() {
     expect(artworks.first.title, 'Bergambar');
   });
 
+  test('query tidak kosong memanggil /artworks/search dengan q', () async {
+    late Uri calledUrl;
+    final client = MockClient((request) async {
+      calledUrl = request.url;
+      return http.Response(jsonEncode({'data': []}), 200);
+    });
+
+    await ArtworkService(client: client).fetchArtworks(query: 'van gogh');
+
+    expect(calledUrl.path, '/api/v1/artworks/search');
+    expect(calledUrl.queryParameters['q'], 'van gogh');
+    expect(calledUrl.queryParameters['limit'], '20');
+  });
+
   test('status selain 200 melempar Exception', () async {
     final client = MockClient((request) async => http.Response('error', 500));
 

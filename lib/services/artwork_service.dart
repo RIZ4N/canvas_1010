@@ -19,9 +19,17 @@ class ArtworkService {
   ArtworkService({http.Client? client}) : _client = client ?? http.Client();
 
   /// Mengambil 20 karya pertama, hanya yang punya gambar.
-  Future<List<Artwork>> fetchArtworks() async {
-    final url = Uri.parse(
-      '$_baseUrl/artworks?page=1&limit=20&fields=$_fields',
+  /// Jika [query] diisi, memakai endpoint pencarian.
+  Future<List<Artwork>> fetchArtworks({String query = ''}) async {
+    final path = query.isEmpty ? '/artworks' : '/artworks/search';
+    // replace(queryParameters) meng-encode spasi & simbol di query dengan benar.
+    final url = Uri.parse('$_baseUrl$path').replace(
+      queryParameters: {
+        if (query.isNotEmpty) 'q': query,
+        'page': '1',
+        'limit': '20',
+        'fields': _fields,
+      },
     );
 
     final response = await _client
